@@ -15,7 +15,7 @@ Vercel runs `node build.js`, which creates these in `public/`.
 - Use a `.jpg` or `.png` product photo under 600KB, at least 300px wide.
 - Optional: put a special preview picture at `assets/share/product-id.jpg`. It is used instead of the product photo.
 - **When you replace a sample product with a real one, delete its old file in `assets/share/`.**
-- With your own domain, you can set `siteUrl` in `js/config.js`.
+- `siteUrl` in `js/config.js` must match your live address. Update it if you get your own domain.
 
 ## Editing
 - Products: `js/products.js`

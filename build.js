@@ -25,7 +25,16 @@ function shareImage(id, fallback) {
   const data = fs.readFileSync(path.join(__dirname, file));
   if (data.length > 600 * 1024) console.warn(`Warning: ${file} is over 600KB, so WhatsApp may not show it. Make it smaller.`);
   // the ?v= part changes when the picture changes, so apps fetch the new one
-  return `${site}/${encodeURI(file)}?v=${crypto.createHash("md5").update(data).digest("hex").slice(0, 8)}`;
+  const url = `${site}/${encodeURI(file)}?v=${crypto.createHash("md5").update(data).digest("hex").slice(0, 8)}`;
+  return { url, type: /\.png$/i.test(file) ? "image/png" : "image/jpeg", ...imageSize(data) };
+}
+
+// width and height of a PNG or JPG, so apps can lay the preview out on the first share
+function imageSize(d) {
+  if (d.readUInt32BE(0) === 0x89504e47) return { width: d.readUInt32BE(16), height: d.readUInt32BE(20) };
+  for (let i = 2; i + 9 < d.length && d[i] === 0xff; i += 2 + d.readUInt16BE(i + 2))
+    if (d[i + 1] >= 0xc0 && d[i + 1] <= 0xc3) return { width: d.readUInt16BE(i + 7), height: d.readUInt16BE(i + 5) };
+  return {};
 }
 
 function tags({ title, description, url, image, alt, price }) {
@@ -34,10 +43,12 @@ function tags({ title, description, url, image, alt, price }) {
     `<link rel="canonical" href="${esc(url)}">`,
     meta("og:type", price ? "product" : "website"), meta("og:site_name", B.name),
     meta("og:title", title), meta("og:description", description), meta("og:url", url),
-    meta("og:image", image), meta("og:image:alt", alt),
+    meta("og:image", image.url), meta("og:image:secure_url", image.url), meta("og:image:type", image.type),
+    ...(image.width ? [meta("og:image:width", image.width), meta("og:image:height", image.height)] : []),
+    meta("og:image:alt", alt),
     ...(price ? [meta("product:price:amount", price), meta("product:price:currency", "NGN")] : []),
     meta("twitter:card", "summary_large_image"), meta("twitter:title", title),
-    meta("twitter:description", description), meta("twitter:image", image)
+    meta("twitter:description", description), meta("twitter:image", image.url)
   ].join("\n  ");
 }
 
