@@ -54,7 +54,7 @@ function tags({ title, description, url, image, alt, price }) {
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "p"), { recursive: true });
-for (const f of ["css", "js", "assets", "manifest.webmanifest"])
+for (const f of ["css", "js", "assets", "manifest.webmanifest", "sw.js"])
   fs.cpSync(path.join(__dirname, f), path.join(out, f), { recursive: true });
 
 const home = read("index.html");

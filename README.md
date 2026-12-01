@@ -17,6 +17,9 @@ Vercel runs `node build.js`, which creates these in `public/`.
 - **When you replace a sample product with a real one, delete its old file in `assets/share/`.**
 - `siteUrl` in `js/config.js` must match your live address. Update it if you get your own domain.
 
+## Install to phone
+`js/install.js` shows the install pop-up (again one day after "Not now"). `sw.js` helps the app open on a weak connection.
+
 ## Editing
 - Products: `js/products.js`
 - About story, team, address and hours: `js/content.js`
