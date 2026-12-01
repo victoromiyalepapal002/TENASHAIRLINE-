@@ -25,9 +25,12 @@
     <nav class="tabs" aria-label="Main">
       <a href="../#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
       <a href="../#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg>Shop</a>
+      <a href="../wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></svg>Wishlist<b data-count="wish" hidden>0</b></a>
+      <a href="../cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>Cart<b data-count="cart" hidden>0</b></a>
       <a href="../#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.3A9 9 0 1 0 12 3z"/></svg>Contact</a>
     </nav>
   </header>
+  <p class="toast" id="toast" role="status"></p>
 
   <main>
     <div class="band" aria-hidden="true"><canvas class="silk" data-shape="ribbon"></canvas></div>
@@ -39,13 +42,18 @@
         <p>{{INFO}}</p>
         <p class="note" {{SAMPLE}}>This is a sample product and price.</p>
         <div class="actions">
-          <a class="btn order" href="{{ORDER}}" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <button type="button" class="btn order" data-add="{{ID}}">Add to cart</button>
+          <a class="btn outline" href="{{ORDER}}" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <button type="button" class="btn outline" data-wish="{{ID}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></svg><span>Save to wishlist</span></button>
           <button type="button" class="btn outline" data-share data-title="{{NAME}}, {{PRICE}}" data-url="{{URL}}">Share product</button>
         </div>
         <p><a href="../#shop">Back to all products</a></p>
       </div>
     </article>
   </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/store.js"></script>
   <script src="../js/silk.js"></script>
   <script src="../js/share.js"></script>
 </body>

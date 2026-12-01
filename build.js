@@ -52,6 +52,15 @@ fs.writeFileSync(path.join(out, "index.html"), home.replace("<!--share-->", () =
   url: site + "/", image: shareImage("home"), alt: `${B.name} logo`
 })));
 
+for (const [name, title] of [["cart", "Your cart"], ["wishlist", "Your wishlist"]]) {
+  const page = read(name + ".html");
+  if (!page.includes("<!--share-->")) fail(`${name}.html has lost its <!--share--> line.`);
+  fs.writeFileSync(path.join(out, name + ".html"), page.replace("<!--share-->", () => tags({
+    title: `${title} | ${B.name}`, description: "Shop wigs, cosmetics and hair care. Order on WhatsApp.",
+    url: `${site}/${name}`, image: shareImage("home"), alt: `${B.name} logo`
+  })));
+}
+
 const template = read("product.html");
 const seen = new Set();
 for (const p of products) {
@@ -68,11 +77,11 @@ for (const p of products) {
       description: `${sample ? "Sample listing. " : ""}${p.info}. Order on WhatsApp.`,
       url, image: shareImage(p.id, p.image), alt: p.name, price: p.price
     }),
-    TITLE: esc(`${p.name} | ${B.name}`), NAME: esc(p.name), PRICE: esc(price), INFO: esc(p.info),
+    ID: p.id, TITLE: esc(`${p.name} | ${B.name}`), NAME: esc(p.name), PRICE: esc(price), INFO: esc(p.info),
     IMAGE: esc("../" + p.image), URL: esc(url),
     ORDER: esc(`https://wa.me/${B.whatsapp}?text=${encodeURIComponent(message)}`),
     SAMPLE: sample ? "" : "hidden"
   };
   fs.writeFileSync(path.join(out, "p", p.id + ".html"), template.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k]));
 }
-console.log(`Built home page and ${products.length} product pages for ${site}`);
+console.log(`Built home, cart, wishlist and ${products.length} product pages for ${site}`);

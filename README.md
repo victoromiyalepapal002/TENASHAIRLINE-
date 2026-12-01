@@ -4,8 +4,8 @@ Mobile-first web app for a wig and salon beauty brand. Plain HTML, CSS and JavaS
 
 ## Build plan
 - [x] Phase 1: design, 3D motion, home page with product grid
-- [ ] Phase 2: cart, wishlist, WhatsApp checkout
-- [ ] Phase 3: product pages, recommendations, WhatsApp link thumbnails
+- [x] Phase 2: cart, wishlist, WhatsApp checkout
+- [ ] Phase 3: recommendations (product pages and link thumbnails are done)
 - [ ] Phase 4: About, team and contact pages
 - [ ] Phase 5: real photos, polish, launch on Vercel
 

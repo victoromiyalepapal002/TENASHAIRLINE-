@@ -39,8 +39,9 @@
       const yaw = t * .22 + px * .7, tilt = py * .35;
       const spin = shape === "ribbon" ? Math.sin(t * .2) * .3 + px * .4 : yaw;
       const cy = Math.cos(spin), sy = Math.sin(spin), cx = Math.cos(tilt), sx = Math.sin(tilt);
-      const scale = shape === "ribbon" ? w / 3 : Math.min(w, h) * .4;
-      const tall = shape === "ribbon" ? h * .6 : scale;
+      const band = shape === "halo" && h < 220; // short page header: spread the ring wide
+      const scale = shape === "ribbon" ? w / 3 : band ? w * .42 : Math.min(w, h) * .4;
+      const tall = shape === "ribbon" || band ? h * .6 : scale;
       const strands = w < 500 ? 54 : 84, steps = 34;
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
@@ -58,7 +59,7 @@
           if (prev) {
             const depth = Math.max(0, Math.min(1, (1.1 - z2) / 2.2));
             const fade = Math.sin(Math.PI * (k - .5) / steps);
-            ctx.strokeStyle = `rgba(${col},${(.06 + depth * .42) * fade * (shape === "ribbon" ? .55 : 1)})`;
+            ctx.strokeStyle = `rgba(${col},${(.06 + depth * .42) * fade * (shape === "ribbon" || band ? .55 : 1)})`;
             ctx.lineWidth = (.4 + depth * 1.3) * p;
             ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
           }

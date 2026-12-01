@@ -15,19 +15,29 @@
   let category = "All";
 
   function card(p) {
-    const url = new URL(`p/${p.id}`, location.href).href;
+    const url = Store.link(p.id);
     const msg = `Hello ${B.name}, I want to order:\n${p.name}\nPrice: ${naira(p.price)}\n${p.info}` +
       (window.SAMPLE_MODE ? "\n(sample listing)" : "") + `\n${url}`;
+    const heart = el("button", { type: "button", className: "heart", innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></svg>' });
+    heart.dataset.wish = p.id;
+    heart.setAttribute("aria-label", `Save ${p.name} to wishlist`);
+    const add = el("button", { type: "button", className: "btn order", textContent: "Add to cart" });
+    add.dataset.add = p.id;
+    add.setAttribute("aria-label", `Add ${p.name} to cart`);
     const share = el("button", { type: "button", className: "share", textContent: "Share" });
     Object.assign(share.dataset, { share: "", title: `${p.name}, ${naira(p.price)}`, url });
     share.setAttribute("aria-label", `Share ${p.name}`);
     return el("li", { className: "card" },
-      el("a", { className: "arch", href: url }, el("img", { src: p.image, alt: p.name, loading: "lazy", width: 400, height: 500 })),
+      el("div", { className: "photo" },
+        el("a", { className: "arch", href: url }, el("img", { src: p.image, alt: p.name, loading: "lazy", width: 400, height: 500 })),
+        heart),
       el("h3", {}, el("a", { href: url, textContent: p.name })),
       el("p", { className: "info", textContent: p.info }),
       el("p", { className: "price", textContent: naira(p.price) }),
-      el("a", { className: "btn order", href: wa(msg), target: "_blank", rel: "noopener", textContent: "Order on WhatsApp" }),
-      share
+      add,
+      el("div", { className: "more" },
+        el("a", { className: "share", href: wa(msg), target: "_blank", rel: "noopener", textContent: "Order now" }),
+        share)
     );
   }
   function render() {
@@ -35,6 +45,7 @@
     const list = products.filter(p => (category === "All" || p.category === category) &&
       `${p.name} ${p.info} ${p.category}`.toLowerCase().includes(q));
     grid.replaceChildren(...list.map(card));
+    Store.refresh();
     empty.hidden = list.length > 0;
   }
   ["All", ...new Set(products.map(p => p.category))].forEach(name => {
@@ -63,10 +74,10 @@
     });
   }
   // highlight the current tab
-  const tabs = document.querySelectorAll(".tabs a[href^='#']");
+  const tabs = document.querySelectorAll(".tabs a[href*='#home'], .tabs a[href*='#shop']");
   const mark = () => {
     const inShop = $("#shop").getBoundingClientRect().top < innerHeight * .45;
-    tabs.forEach(t => (t.getAttribute("href") === (inShop ? "#shop" : "#home"))
+    tabs.forEach(t => (t.hash === (inShop ? "#shop" : "#home"))
       ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"));
   };
   addEventListener("scroll", mark, { passive: true }); mark();
