@@ -5,8 +5,8 @@ Mobile-first web app for a wig and salon beauty brand. Plain HTML, CSS and JavaS
 ## Build plan
 - [x] Phase 1: design, 3D motion, home page with product grid
 - [x] Phase 2: cart, wishlist, WhatsApp checkout
-- [ ] Phase 3: recommendations (product pages and link thumbnails are done)
-- [ ] Phase 4: About, team and contact pages
+- [x] Phase 3: product pages, recommendations, link thumbnails
+- [x] Phase 4: About, team and contact pages (placeholder story and team)
 - [ ] Phase 5: real photos, polish, launch on Vercel
 
 ## Share links
@@ -19,7 +19,9 @@ Vercel runs `node build.js`, which creates these in `public/`.
 
 ## Editing
 - Products: `js/products.js`
-- Phone number and social links: `js/config.js` (also written into `index.html` as fallbacks)
+- About story, team, address and hours: `js/content.js`
+- Team photos: `assets/img/team/`
+- Phone number and social links: `js/config.js` (also written into `index.html` and `contact.html`)
 - Photos: `assets/img/products/`
 
 ## Run on your computer

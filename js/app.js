@@ -62,17 +62,6 @@
   $("#sample-note").hidden = !window.SAMPLE_MODE;
   render();
 
-  // 3D tilt on product photos
-  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-    grid.addEventListener("pointermove", e => {
-      const a = e.target.closest(".arch"); if (!a) return;
-      const r = a.getBoundingClientRect();
-      a.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 14}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 12}deg)`;
-    });
-    grid.addEventListener("pointerout", e => {
-      const a = e.target.closest(".arch"); if (a && !a.contains(e.relatedTarget)) a.style.transform = "";
-    });
-  }
   // highlight the current tab
   const tabs = document.querySelectorAll(".tabs a[href*='#home'], .tabs a[href*='#shop']");
   const mark = () => {

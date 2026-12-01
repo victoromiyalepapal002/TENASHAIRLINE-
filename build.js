@@ -6,8 +6,10 @@ const read = f => fs.readFileSync(path.join(__dirname, f), "utf8");
 const fail = m => { console.error("\nBuild stopped: " + m + "\n"); process.exit(1); };
 
 const window = {};
-for (const f of ["js/config.js", "js/products.js"]) vm.runInNewContext(read(f), { window }, { filename: f });
-const { BRAND: B, PRODUCTS: products, SAMPLE_MODE: sample } = window;
+for (const f of ["js/config.js", "js/products.js", "js/content.js"]) vm.runInNewContext(read(f), { window }, { filename: f });
+const { BRAND: B, PRODUCTS: products, SAMPLE_MODE: sample, ABOUT } = window;
+for (const m of ABOUT.team)
+  if (m.photo && !fs.existsSync(path.join(__dirname, m.photo))) fail(`team photo not found at ${m.photo}`);
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 let site = B.siteUrl || (host && "https://" + host);
@@ -52,14 +54,35 @@ fs.writeFileSync(path.join(out, "index.html"), home.replace("<!--share-->", () =
   url: site + "/", image: shareImage("home"), alt: `${B.name} logo`
 })));
 
-for (const [name, title] of [["cart", "Your cart"], ["wishlist", "Your wishlist"]]) {
+for (const [name, title, description] of [
+  ["cart", "Your cart", "Review your cart and send your order on WhatsApp."],
+  ["wishlist", "Your wishlist", "Products you have saved. Order on WhatsApp."],
+  ["about", "About us", "Meet the wig and salon beauty brand and its team."],
+  ["contact", "Contact us", "Reach us on WhatsApp, Instagram or TikTok."]
+]) {
   const page = read(name + ".html");
   if (!page.includes("<!--share-->")) fail(`${name}.html has lost its <!--share--> line.`);
   fs.writeFileSync(path.join(out, name + ".html"), page.replace("<!--share-->", () => tags({
-    title: `${title} | ${B.name}`, description: "Shop wigs, cosmetics and hair care. Order on WhatsApp.",
+    title: `${title} | ${B.name}`, description,
     url: `${site}/${name}`, image: shareImage("home"), alt: `${B.name} logo`
   })));
 }
+
+const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></svg>';
+// same category first, then the rest, four in total
+const related = p => [...products.filter(x => x !== p && x.category === p.category),
+  ...products.filter(x => x.category !== p.category)].slice(0, 4);
+const card = p => `
+        <li class="card">
+          <div class="photo">
+            <a class="arch" href="../p/${p.id}"><img src="${esc("../" + p.image)}" alt="${esc(p.name)}" loading="lazy" width="400" height="500"></a>
+            <button type="button" class="heart" data-wish="${p.id}" aria-label="${esc(`Save ${p.name} to wishlist`)}">${heart}</button>
+          </div>
+          <h3><a href="../p/${p.id}">${esc(p.name)}</a></h3>
+          <p class="info">${esc(p.info)}</p>
+          <p class="price">${naira(p.price)}</p>
+          <button type="button" class="btn order" data-add="${p.id}" aria-label="${esc(`Add ${p.name} to cart`)}">Add to cart</button>
+        </li>`;
 
 const template = read("product.html");
 const seen = new Set();
@@ -68,6 +91,8 @@ for (const p of products) {
   seen.add(p.id);
   if (!Number.isFinite(p.price)) fail(`"${p.id}" needs a price written as a plain number.`);
   if (!fs.existsSync(path.join(__dirname, p.image))) fail(`"${p.id}": picture not found at ${p.image}`);
+}
+for (const p of products) {
   const url = `${site}/p/${p.id}`, price = naira(p.price);
   const message = `Hello ${B.name}, I want to order:\n${p.name}\nPrice: ${price}\n${p.info}` +
     (sample ? "\n(sample listing)" : "") + `\n${url}`;
@@ -80,8 +105,10 @@ for (const p of products) {
     ID: p.id, TITLE: esc(`${p.name} | ${B.name}`), NAME: esc(p.name), PRICE: esc(price), INFO: esc(p.info),
     IMAGE: esc("../" + p.image), URL: esc(url),
     ORDER: esc(`https://wa.me/${B.whatsapp}?text=${encodeURIComponent(message)}`),
-    SAMPLE: sample ? "" : "hidden"
+    SAMPLE: sample ? "" : "hidden",
+    MORE: related(p).map(card).join(""),
+    HASMORE: products.length > 1 ? "" : "hidden"
   };
   fs.writeFileSync(path.join(out, "p", p.id + ".html"), template.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k]));
 }
-console.log(`Built home, cart, wishlist and ${products.length} product pages for ${site}`);
+console.log(`Built home, cart, wishlist, about, contact and ${products.length} product pages for ${site}`);

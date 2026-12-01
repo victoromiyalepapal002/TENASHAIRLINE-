@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact us | Tena's Hairline</title>
+  <meta name="description" content="Contact Tena's Hairline on WhatsApp, Instagram or TikTok.">
+  <!--share-->
+  <meta name="theme-color" content="#0e2b32">
+  <link rel="icon" href="assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./">
+      <img src="assets/img/mark.png" alt="" width="57" height="40">
+      <span>Tena's Hairline</span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="./#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+      <a href="./#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg>Shop</a>
+      <a href="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></svg>Wishlist<b data-count="wish" hidden>0</b></a>
+      <a href="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>Cart<b data-count="cart" hidden>0</b></a>
+      <a href="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7.5h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>About</a>
+      <a href="contact" class="wide" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.3A9 9 0 1 0 12 3z"/></svg>Contact</a>
+    </nav>
+    <a class="chat" href="contact" aria-label="Contact us" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.3A9 9 0 1 0 12 3z"/></svg></a>
+  </header>
+  <p class="toast" id="toast" role="status"></p>
+
+  <main>
+    <div class="band tall"><canvas class="silk" data-shape="halo" aria-hidden="true"></canvas><h1>Contact us</h1></div>
+    <div class="checkout contact">
+      <section class="ways">
+        <h2>Find us</h2>
+        <a data-wa href="https://wa.me/2348134911295" target="_blank" rel="noopener"><span>WhatsApp</span>0813 491 1295</a>
+        <a href="https://www.instagram.com/tenas_hairline" target="_blank" rel="noopener"><span>Instagram</span>@tenas_hairline</a>
+        <a href="https://www.tiktok.com/@tenas_hairline" target="_blank" rel="noopener"><span>TikTok</span>@tenas_hairline</a>
+        <p id="address" hidden><span>Address</span></p>
+        <p id="hours" hidden><span>Opening hours</span></p>
+      </section>
+      <form id="form">
+        <h2>Send a message</h2>
+        <label>Your name (optional)<input name="name" autocomplete="name" maxlength="60"></label>
+        <label>What is it about?<select name="topic"><option>A wig</option><option>A salon visit</option><option>A product</option><option>Something else</option></select></label>
+        <label>Message<textarea name="message" rows="5" maxlength="600" required></textarea></label>
+        <button class="btn order">Send on WhatsApp</button>
+        <p class="note">WhatsApp opens with your message written out. Press send there.</p>
+      </form>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/silk.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

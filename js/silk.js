@@ -39,7 +39,7 @@
       const yaw = t * .22 + px * .7, tilt = py * .35;
       const spin = shape === "ribbon" ? Math.sin(t * .2) * .3 + px * .4 : yaw;
       const cy = Math.cos(spin), sy = Math.sin(spin), cx = Math.cos(tilt), sx = Math.sin(tilt);
-      const band = shape === "halo" && h < 220; // short page header: spread the ring wide
+      const band = shape === "halo" && h < 300; // short page header: spread the ring wide
       const scale = shape === "ribbon" ? w / 3 : band ? w * .42 : Math.min(w, h) * .4;
       const tall = shape === "ribbon" || band ? h * .6 : scale;
       const strands = w < 500 ? 54 : 84, steps = 34;
@@ -90,3 +90,16 @@
   }
   document.querySelectorAll("canvas.silk").forEach(start);
 })();
+
+// 3D tilt on product and team photos
+if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+  const frame = e => e.target.closest(".grid .arch, .team .arch");
+  addEventListener("pointermove", e => {
+    const a = frame(e); if (!a) return;
+    const r = a.getBoundingClientRect();
+    a.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 14}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 12}deg)`;
+  });
+  addEventListener("pointerout", e => {
+    const a = frame(e); if (a && !a.contains(e.relatedTarget)) a.style.transform = "";
+  });
+}
