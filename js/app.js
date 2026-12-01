@@ -15,14 +15,19 @@
   let category = "All";
 
   function card(p) {
-    const msg = `Hello ${B.name}, I want to order:\n${p.name}\nPrice: ${naira(p.price)}` +
-      (window.SAMPLE_MODE ? "\n(sample listing)" : "");
+    const url = new URL(`p/${p.id}`, location.href).href;
+    const msg = `Hello ${B.name}, I want to order:\n${p.name}\nPrice: ${naira(p.price)}\n${p.info}` +
+      (window.SAMPLE_MODE ? "\n(sample listing)" : "") + `\n${url}`;
+    const share = el("button", { type: "button", className: "share", textContent: "Share" });
+    Object.assign(share.dataset, { share: "", title: `${p.name}, ${naira(p.price)}`, url });
+    share.setAttribute("aria-label", `Share ${p.name}`);
     return el("li", { className: "card" },
-      el("div", { className: "arch" }, el("img", { src: p.image, alt: p.name, loading: "lazy", width: 400, height: 500 })),
-      el("h3", { textContent: p.name }),
+      el("a", { className: "arch", href: url }, el("img", { src: p.image, alt: p.name, loading: "lazy", width: 400, height: 500 })),
+      el("h3", {}, el("a", { href: url, textContent: p.name })),
       el("p", { className: "info", textContent: p.info }),
       el("p", { className: "price", textContent: naira(p.price) }),
-      el("a", { className: "btn order", href: wa(msg), target: "_blank", rel: "noopener", textContent: "Order on WhatsApp" })
+      el("a", { className: "btn order", href: wa(msg), target: "_blank", rel: "noopener", textContent: "Order on WhatsApp" }),
+      share
     );
   }
   function render() {

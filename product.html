@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Layout for every product page. build.js fills in the parts in double curly brackets. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{INFO}}">
+  {{SHARE}}
+  <meta name="theme-color" content="#0e2b32">
+  <link rel="icon" href="../assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="../#home">
+      <img src="../assets/img/mark.png" alt="" width="57" height="40">
+      <span>Tena's Hairline</span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="../#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+      <a href="../#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg>Shop</a>
+      <a href="../#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.3A9 9 0 1 0 12 3z"/></svg>Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="band" aria-hidden="true"><canvas class="silk" data-shape="ribbon"></canvas></div>
+    <article class="product">
+      <div class="arch"><img src="{{IMAGE}}" alt="{{NAME}}" width="400" height="500"></div>
+      <div>
+        <h1>{{NAME}}</h1>
+        <p class="price">{{PRICE}}</p>
+        <p>{{INFO}}</p>
+        <p class="note" {{SAMPLE}}>This is a sample product and price.</p>
+        <div class="actions">
+          <a class="btn order" href="{{ORDER}}" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <button type="button" class="btn outline" data-share data-title="{{NAME}}, {{PRICE}}" data-url="{{URL}}">Share product</button>
+        </div>
+        <p><a href="../#shop">Back to all products</a></p>
+      </div>
+    </article>
+  </main>
+  <script src="../js/silk.js"></script>
+  <script src="../js/share.js"></script>
+</body>
+</html>
