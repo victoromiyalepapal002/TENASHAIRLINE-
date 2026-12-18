@@ -2,6 +2,7 @@
   const B = window.BRAND, products = window.PRODUCTS;
   const $ = s => document.querySelector(s);
   const naira = n => "₦" + n.toLocaleString("en-NG");
+  const priced = p => Number.isFinite(p.price);
   const wa = text => `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}`;
   const el = (tag, props = {}, ...kids) => {
     const n = Object.assign(document.createElement(tag), props);
@@ -16,7 +17,7 @@
 
   function card(p) {
     const url = Store.link(p.id);
-    const msg = `Hello ${B.name}, I want to order:\n${p.name}\nPrice: ${naira(p.price)}\n${p.info}` +
+    const msg = `Hello ${B.name}, I want to order:\n${p.name}${priced(p) ? `\nPrice: ${naira(p.price)}` : "\nPlease tell me the price."}\n${p.info}` +
       (window.SAMPLE_MODE ? "\n(sample listing)" : "") + `\n${url}`;
     const heart = el("button", { type: "button", className: "heart", innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></svg>' });
     heart.dataset.wish = p.id;
@@ -25,7 +26,7 @@
     add.dataset.add = p.id;
     add.setAttribute("aria-label", `Add ${p.name} to cart`);
     const share = el("button", { type: "button", className: "share", textContent: "Share" });
-    Object.assign(share.dataset, { share: "", title: `${p.name}, ${naira(p.price)}`, url });
+    Object.assign(share.dataset, { share: "", title: p.name + (priced(p) ? ", " + naira(p.price) : ""), url });
     share.setAttribute("aria-label", `Share ${p.name}`);
     return el("li", { className: "card" },
       el("div", { className: "photo" },
@@ -33,7 +34,7 @@
         heart),
       el("h3", {}, el("a", { href: url, textContent: p.name })),
       el("p", { className: "info", textContent: p.info }),
-      el("p", { className: "price", textContent: naira(p.price) }),
+      ...(priced(p) ? [el("p", { className: "price", textContent: naira(p.price) })] : []),
       add,
       el("div", { className: "more" },
         el("a", { className: "share", href: wa(msg), target: "_blank", rel: "noopener", textContent: "Order now" }),

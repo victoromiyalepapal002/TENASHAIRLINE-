@@ -40,14 +40,14 @@
       <div class="arch"><img src="{{IMAGE}}" alt="{{NAME}}" width="400" height="500"></div>
       <div>
         <h1>{{NAME}}</h1>
-        <p class="price">{{PRICE}}</p>
+        {{PRICE}}
         <p>{{INFO}}</p>
         <p class="note" {{SAMPLE}}>This is a sample product and price.</p>
         <div class="actions">
           <button type="button" class="btn order" data-add="{{ID}}">Add to cart</button>
           <a class="btn outline" href="{{ORDER}}" target="_blank" rel="noopener">Order on WhatsApp</a>
           <button type="button" class="btn outline" data-wish="{{ID}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></svg><span>Save to wishlist</span></button>
-          <button type="button" class="btn outline" data-share data-title="{{NAME}}, {{PRICE}}" data-url="{{URL}}">Share product</button>
+          <button type="button" class="btn outline" data-share data-title="{{SHARETITLE}}" data-url="{{URL}}">Share product</button>
         </div>
         <p><a href="../#shop">Back to all products</a></p>
       </div>

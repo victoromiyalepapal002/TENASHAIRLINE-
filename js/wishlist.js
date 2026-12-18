@@ -12,7 +12,7 @@
     el("a", { className: "thumb", href: Store.link(p.id) }, el("img", { src: p.image, alt: "", width: 80, height: 100 })),
     el("div", {},
       el("h2", {}, el("a", { href: Store.link(p.id), textContent: p.name })),
-      el("p", { className: "price", textContent: Store.naira(p.price) }),
+      ...(Number.isFinite(p.price) ? [el("p", { className: "price", textContent: Store.naira(p.price) })] : []),
       el("div", { className: "controls" }, ...controls)));
 
   function render() {

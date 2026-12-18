@@ -25,7 +25,7 @@ Vercel runs `node build.js`, which creates these in `public/`.
 - About story, team, address and hours: `js/content.js`
 - Team photos: `assets/img/team/`
 - Phone number and social links: `js/config.js` (also written into `index.html` and `contact.html`)
-- Photos: `assets/img/products/`
+- Photos: `assets/img/products/`. A product with no `price` line shows no price and asks the customer to confirm it on WhatsApp.
 
 ## Run on your computer
 Run `node build.js`, then `npx serve public` (or deploy to Vercel to test the share links).

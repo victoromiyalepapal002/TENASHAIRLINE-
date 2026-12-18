@@ -18,6 +18,7 @@ site = (site || "http://localhost:8000").replace(/\/+$/, "");
 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const naira = n => "₦" + n.toLocaleString("en-NG");
+const priced = p => Number.isFinite(p.price);
 
 function shareImage(id, fallback) {
   const file = [`assets/share/${id}.jpg`, fallback].find(f => f && /\.(jpe?g|png)$/i.test(f) && fs.existsSync(path.join(__dirname, f)));
@@ -91,7 +92,7 @@ const card = p => `
           </div>
           <h3><a href="../p/${p.id}">${esc(p.name)}</a></h3>
           <p class="info">${esc(p.info)}</p>
-          <p class="price">${naira(p.price)}</p>
+          ${priced(p) ? `<p class="price">${naira(p.price)}</p>` : ""}
           <button type="button" class="btn order" data-add="${p.id}" aria-label="${esc(`Add ${p.name} to cart`)}">Add to cart</button>
         </li>`;
 
@@ -100,20 +101,20 @@ const seen = new Set();
 for (const p of products) {
   if (!/^[a-z0-9-]+$/.test(p.id) || seen.has(p.id)) fail(`product id "${p.id}" must be unique, using only lowercase letters, numbers and hyphens.`);
   seen.add(p.id);
-  if (!Number.isFinite(p.price)) fail(`"${p.id}" needs a price written as a plain number.`);
+  if (p.price !== undefined && !Number.isFinite(p.price)) fail(`"${p.id}": write the price as a plain number, or leave the price line out.`);
   if (!fs.existsSync(path.join(__dirname, p.image))) fail(`"${p.id}": picture not found at ${p.image}`);
 }
 for (const p of products) {
-  const url = `${site}/p/${p.id}`, price = naira(p.price);
-  const message = `Hello ${B.name}, I want to order:\n${p.name}\nPrice: ${price}\n${p.info}` +
+  const url = `${site}/p/${p.id}`, price = priced(p) ? naira(p.price) : "";
+  const message = `Hello ${B.name}, I want to order:\n${p.name}${price ? `\nPrice: ${price}` : "\nPlease tell me the price."}\n${p.info}` +
     (sample ? "\n(sample listing)" : "") + `\n${url}`;
   const values = {
     SHARE: tags({
-      title: `${p.name}, ${price}`,
+      title: p.name + (price ? `, ${price}` : ""),
       description: `${sample ? "Sample listing. " : ""}${p.info}. Order on WhatsApp.`,
       url, image: shareImage(p.id, p.image), alt: p.name, price: p.price
     }),
-    ID: p.id, TITLE: esc(`${p.name} | ${B.name}`), NAME: esc(p.name), PRICE: esc(price), INFO: esc(p.info),
+    ID: p.id, TITLE: esc(`${p.name} | ${B.name}`), NAME: esc(p.name), PRICE: price ? `<p class="price">${esc(price)}</p>` : "", SHARETITLE: esc(p.name + (price ? `, ${price}` : "")), INFO: esc(p.info),
     IMAGE: esc("../" + p.image), URL: esc(url),
     ORDER: esc(`https://wa.me/${B.whatsapp}?text=${encodeURIComponent(message)}`),
     SAMPLE: sample ? "" : "hidden",

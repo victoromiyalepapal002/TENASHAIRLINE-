@@ -12,8 +12,17 @@
     el("a", { className: "thumb", href: Store.link(p.id) }, el("img", { src: p.image, alt: "", width: 80, height: 100 })),
     el("div", {},
       el("h2", {}, el("a", { href: Store.link(p.id), textContent: p.name })),
-      el("p", { className: "price", textContent: Store.naira(p.price) }),
+      ...(Number.isFinite(p.price) ? [el("p", { className: "price", textContent: Store.naira(p.price) })] : []),
       el("div", { className: "controls" }, ...controls)));
+
+  // adds up only the products that have a price
+  function totals(items) {
+    const known = items.filter(p => Number.isFinite(p.price));
+    const open = items.length - known.length;
+    const sum = Store.naira(known.reduce((s, p) => s + p.price * p.qty, 0));
+    if (!open) return sum;
+    return known.length ? `${sum} + ${open} item${open > 1 ? "s" : ""} to confirm` : "Price to confirm";
+  }
 
   function render() {
     const items = Store.cart();
@@ -27,20 +36,20 @@
       button("+", "step", `One more ${p.name}`, () => Store.setQty(p.id, p.qty + 1)),
       button("Remove", "share", `Remove ${p.name}`, () => Store.setQty(p.id, 0)))));
     if (focus) [...document.querySelectorAll("#lines button")].find(b => b.getAttribute("aria-label") === focus)?.focus();
-    $("#total").textContent = Store.naira(items.reduce((sum, p) => sum + p.price * p.qty, 0));
+    $("#total").textContent = totals(items);
   }
 
   function message(form) {
     const items = Store.cart();
     const lines = items.map((p, i) =>
-      `${i + 1}. ${p.name}\n${p.qty} x ${Store.naira(p.price)} = ${Store.naira(p.price * p.qty)}\n${Store.link(p.id)}`);
+      `${i + 1}. ${p.name}\n${Number.isFinite(p.price) ? `${p.qty} x ${Store.naira(p.price)} = ${Store.naira(p.price * p.qty)}` : `Quantity: ${p.qty} (please confirm the price)`}\n${Store.link(p.id)}`);
     const details = [["name", "Name"], ["address", "Delivery address"], ["note", "Note"]]
       .map(([key, label]) => [label, form.elements[key].value.trim()])
       .filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
     return [
       `Hello ${window.BRAND.name}, I want to order:` + (window.SAMPLE_MODE ? " (sample listing)" : ""),
       ...lines,
-      `Items total: ${Store.naira(items.reduce((s, p) => s + p.price * p.qty, 0))}`,
+      `Items total: ${totals(items)}`,
       details.join("\n")
     ].filter(Boolean).join("\n\n");
   }
